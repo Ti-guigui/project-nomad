@@ -48,6 +48,23 @@ const REGLES: Regle[] = [
 // Réponses de l'API (messages de succès et d'erreur renvoyés par les contrôleurs).
 // Les motifs les plus précis passent avant les plus généraux.
 const REGLES_API: Regle[] = [
+  // Nouveautés 1.36 et 1.37
+  [/^Layer not found$/i, 'Calque introuvable'],
+  [/^Layer deleted$/i, 'Calque supprimé'],
+  [/^Invalid layer_id$/i, 'Calque non valide'],
+  [/^You need at least one layer\. Create another before deleting this one\.$/i, "Il faut au moins un calque. Créez-en un autre avant de supprimer celui-ci."],
+  [/^Choose the layer to import into\.$/i, "Choisissez le calque de destination."],
+  [/^Choose a pin file to import\.$/i, 'Choisissez un fichier de repères à importer.'],
+  [/^The file is not valid JSON\.$/i, "Le fichier n'est pas un JSON valide."],
+  [/^Cross-site requests are not allowed\.$/i, "Les demandes venant d'un autre site sont refusées."],
+  [/^Cancel requested$/i, 'Annulation demandée'],
+  [/^Model is already installed\.$/i, 'Le modèle est déjà installé.'],
+  [/^openFDA is busy\. NOMAD will keep retrying automatically\.$/i, 'openFDA est surchargé. NOMAD réessaie automatiquement.'],
+  [/^NOMAD will keep retrying automatically\. Last error: (.+)$/is, (_, e) => `NOMAD réessaie automatiquement. Dernière erreur : ${traduireMessageServeur(e)}`],
+  [/^Estimating the size of this selection took longer than (\d+) minutes and was stopped\. Try fewer countries or a lower max zoom\.$/i, (_, n) => `Le calcul de la taille a dépassé ${n} minutes et a été arrêté. Choisissez moins de pays ou un zoom maximal plus faible.`],
+  [/^Not enough free disk space for (.+): needs (.+) plus (.+) headroom, only (.+) free\.$/i, (_, f, b, m, l) => `Pas assez de place sur le disque pour ${f} : il faut ${b} plus ${m} de marge, il reste ${l}.`],
+  [/^"(.+)" is not on the remote AI server \((.+)\), and NOMAD does not download models onto a server.*$/is, (_, m, h) => `« ${m} » n'est pas sur le serveur IA distant (${h}), et NOMAD ne télécharge pas de modèle sur un serveur que d'autres programmes peuvent partager. Chargez-le là-bas, ou activez « Gérer les modèles du serveur distant » dans les paramètres de l'IA.`],
+  [/^"(.+)" is on the remote AI server \((.+)\), which other programs may share\. It was not deleted\..*$/is, (_, m, h) => `« ${m} » est sur le serveur IA distant (${h}), que d'autres programmes peuvent partager. Il n'a pas été supprimé. Pour gérer ses modèles, activez « Gérer les modèles du serveur distant » dans les paramètres de l'IA.`],
   // Services et applications
   [/^Service (.+) not found or not installed$/, (_, n) => `Service ${n} introuvable ou non installé`],
   [/^Service (.+) installation is already in progress$/, (_, n) => `L'installation du service ${n} est déjà en cours`],

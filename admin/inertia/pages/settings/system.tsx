@@ -140,6 +140,18 @@ export default function SettingsPage(props: {
                   },
                 ]}
               />
+              {info?.gpuHealth?.status === 'unsupported' && (
+                <div className="lg:col-span-2">
+                  <Alert
+                    type="info"
+                    title="Accélération graphique indisponible"
+                    message={`Une carte graphique ${
+                      info.gpuHealth.gpuVendor === 'intel' ? 'Intel ' : ''
+                    }est présente, mais NOMAD ne sait accélérer l'assistant IA que sur du matériel NVIDIA (CUDA) et AMD (ROCm). Les réponses seront calculées par le processeur, donc plus lentement.`}
+                    variant="bordered"
+                  />
+                </div>
+              )}
               {info?.gpuHealth?.status === 'passthrough_failed' && (
                 <div className="lg:col-span-2">
                   <GpuPassthroughAlert gpuHealth={info.gpuHealth} assistantName="Assistant IA" />

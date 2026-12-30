@@ -6,22 +6,27 @@ import StyledSectionHeader from '~/components/StyledSectionHeader'
 import Alert from '~/components/Alert'
 import Input from '~/components/inputs/Input'
 import { useNotifications } from '~/context/NotificationContext'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import api from '~/lib/api'
 
 export default function AdvancedPage(props: {
   advanced: {
     internetStatusTestUrl: string
     internetStatusTestUrlEnvOverride: boolean
+    serviceLogsUrl: string
   }
 }) {
   const { addNotification } = useNotifications()
+  const queryClient = useQueryClient()
   const { internetStatusTestUrlEnvOverride } = props.advanced
 
   const [internetStatusTestUrl, setInternetStatusTestUrl] = useState(
     props.advanced.internetStatusTestUrl ?? ''
   )
   const [testUrlError, setTestUrlError] = useState<string | null>(null)
+
+  const [serviceLogsUrl, setServiceLogsUrl] = useState(props.advanced.serviceLogsUrl ?? '')
+  const [serviceLogsUrlError, setServiceLogsUrlError] = useState<string | null>(null)
 
   // Mirror the backend validation (admin/app/validators/settings.ts) for instant
   // feedback. The backend remains the source of truth and returns 422 on failure.
@@ -64,6 +69,58 @@ export default function AdvancedPage(props: {
     }
     setTestUrlError(null)
     updateTestUrlMutation.mutate(trimmed)
+  }
+
+  // Mirrors the backend's `ui.serviceLogsUrl` validation
+  // (admin/app/validators/settings.ts). A bare host is accepted — normalizeCustomUrl
+  // prepends http:// before it reaches an href.
+  function validateServiceLogsUrl(value: string): string | null {
+    if (value.trim() === '') return null // empty clears the override
+    const trimmed = value.trim()
+    const isHttpUrl = /^https?:\/\//i.test(trimmed)
+    if (!isHttpUrl && /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)) {
+      return "L'adresse des journaux doit commencer par http ou https."
+    }
+    try {
+      const url = new URL(isHttpUrl ? trimmed : `http://${trimmed}`)
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+        return "L'adresse des journaux doit commencer par http ou https."
+      }
+    } catch {
+      return "L'adresse des journaux n'est pas valide (exemple : « https://logs.example.com »)."
+    }
+    return null
+  }
+
+  const updateServiceLogsUrlMutation = useMutation({
+    mutationFn: async (value: string) => {
+      return await api.updateSetting('ui.serviceLogsUrl', value)
+    },
+    onSuccess: () => {
+      // The sidebar reads this setting through useSystemSetting; refresh it so the
+      // link picks up the new address without a page reload.
+      queryClient.invalidateQueries({ queryKey: ['system-setting', 'ui.serviceLogsUrl'] })
+      addNotification({ message: 'Réglage enregistré.', type: 'success' })
+    },
+    onError: (error: any) => {
+      const msg =
+        error?.response?.data?.message ||
+        error?.message ||
+        "Une erreur est survenue pendant l'enregistrement. Veuillez réessayer."
+      setServiceLogsUrlError(msg)
+      addNotification({ message: msg, type: 'error' })
+    },
+  })
+
+  function handleSaveServiceLogsUrl() {
+    const trimmed = serviceLogsUrl.trim()
+    const validationError = validateServiceLogsUrl(trimmed)
+    if (validationError) {
+      setServiceLogsUrlError(validationError)
+      return
+    }
+    setServiceLogsUrlError(null)
+    updateServiceLogsUrlMutation.mutate(trimmed)
   }
 
   return (
@@ -118,6 +175,44 @@ export default function AdvancedPage(props: {
                 onClick={handleSaveTestUrl}
                 loading={updateTestUrlMutation.isPending}
                 disabled={updateTestUrlMutation.isPending || internetStatusTestUrlEnvOverride}
+                className="mb-0.5"
+              >
+                Enregistrer
+              </StyledButton>
+            </div>
+          </div>
+
+          <StyledSectionHeader title="Proxy inverse" className="mt-8 mb-4" />
+          <div className="bg-surface-primary rounded-lg border-2 border-border-subtle p-6">
+            <p className="text-sm text-text-secondary mb-4">
+              Si vous accédez à NOMAD par un proxy inverse ou un nom DNS local, indiquez ici l'adresse de la
+              page « Journaux et métriques des services ». Laissez vide pour garder l'adresse par défaut
+              (port 9999 de ce serveur).
+            </p>
+
+            <div className="flex items-end gap-3">
+              <div className="flex-1">
+                <Input
+                  name="serviceLogsUrl"
+                  label="Adresse des journaux et métriques"
+                  helpText="Adresse du conteneur Dozzle, par exemple https://logs.example.com ou logs.lan"
+                  placeholder="https://logs.example.com"
+                  value={serviceLogsUrl}
+                  error={Boolean(serviceLogsUrlError)}
+                  onChange={(e) => {
+                    setServiceLogsUrl(e.target.value)
+                    setServiceLogsUrlError(null)
+                  }}
+                />
+                {serviceLogsUrlError && (
+                  <p className="text-sm text-red-600 mt-1">{serviceLogsUrlError}</p>
+                )}
+              </div>
+              <StyledButton
+                variant="primary"
+                onClick={handleSaveServiceLogsUrl}
+                loading={updateServiceLogsUrlMutation.isPending}
+                disabled={updateServiceLogsUrlMutation.isPending}
                 className="mb-0.5"
               >
                 Enregistrer

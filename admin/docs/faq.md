@@ -328,7 +328,7 @@ Posez votre question dans l'[assistant IA](/chat). L'IA locale répond sur de no
 Vous y êtes. Utilisez le menu pour trouver un sujet précis.
 
 ### Rejoignez la communauté
-Obtenez de l'aide d'autres utilisateurs de NOMAD sur **[Discord](https://discord.com/invite/crosstalksolutions)** (en anglais), ou signalez un problème de la version française sur [GitHub](https://github.com/Ti-guigui/project-nomad/issues).
+Obtenez de l'aide d'autres utilisateurs de NOMAD sur **[Discord](https://www.projectnomad.us/discord)** (en anglais), ou signalez un problème de la version française sur [GitHub](https://github.com/Ti-guigui/project-nomad/issues).
 
 ### Notes de version
 Découvrez ce qui change à chaque version : **[Notes de version](/docs/release-notes)** (en anglais).

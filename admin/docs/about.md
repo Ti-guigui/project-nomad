@@ -16,7 +16,7 @@ Cette version est une adaptation du projet d'origine : interface et documentatio
 
 - **Site officiel :** [www.projectnomad.us](https://www.projectnomad.us)
 - **Guide matériel :** [www.projectnomad.us/hardware](https://www.projectnomad.us/hardware)
-- **Discord :** [Rejoindre la communauté](https://discord.com/invite/crosstalksolutions)
+- **Discord :** [Rejoindre la communauté](https://www.projectnomad.us/discord)
 - **GitHub (projet d'origine) :** [Crosstalk-Solutions/project-nomad](https://github.com/Crosstalk-Solutions/project-nomad)
 - **GitHub (version française) :** [Ti-guigui/project-nomad](https://github.com/Ti-guigui/project-nomad)
 - **Classement des bancs d'essai :** [benchmark.projectnomad.us](https://benchmark.projectnomad.us)

@@ -16,11 +16,11 @@
           "resources": [
             {
               "id": "wikivoyage_fr_all_maxi",
-              "version": "2026-06",
+              "version": "2026-10",
               "title": "Wikivoyage",
               "description": "Guides de voyage : villes, régions et territoires d'outre-mer, transports, hébergement, santé et sécurité",
-              "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_fr_all_maxi_2026-06.zim",
-              "size_mb": 271
+              "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_fr_all_maxi_2026-10.zim",
+              "size_mb": 249
             },
             {
               "id": "wikipedia_fr_geography_nopic",
@@ -128,12 +128,13 @@
               "size_mb": 16
             },
             {
-              "id": "fas-military-medicine_en",
-              "version": "2025-06",
+              "id": "irp.fas.org_en_military-medicine",
+              "previous_ids": ["fas-military-medicine_en"],
+              "version": "2026-10",
               "title": "Médecine militaire (anglais)",
               "description": "Manuels de médecine tactique et de terrain",
-              "url": "https://download.kiwix.org/zim/zimit/fas-military-medicine_en_2025-06.zim",
-              "size_mb": 78
+              "url": "https://download.kiwix.org/zim/zimit/irp.fas.org_en_military-medicine_2026-10.zim",
+              "size_mb": 62
             },
             {
               "id": "openfda-drug-labels",
@@ -267,19 +268,19 @@
             },
             {
               "id": "outdoors.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses plein air (anglais)",
               "description": "Randonnée, camping, orientation et techniques de survie en milieu naturel",
-              "url": "https://download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 142
+              "url": "https://download.kiwix.org/zim/stack_exchange/outdoors.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 135
             },
             {
               "id": "ham.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses radioamateur (anglais)",
               "description": "Équipement radio, antennes, licences et communications d'urgence",
-              "url": "https://download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 75
+              "url": "https://download.kiwix.org/zim/stack_exchange/ham.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 74
             }
           ]
         },
@@ -291,11 +292,11 @@
           "resources": [
             {
               "id": "100r.co_en_all",
-              "version": "2026-06",
+              "version": "2026-11",
               "title": "Hundred Rabbits (anglais)",
               "description": "Dix ans de vie autonome : énergie solaire, eau, nourriture et réparations",
-              "url": "https://download.kiwix.org/zim/zimit/100r.co_en_all_2026-06.zim",
-              "size_mb": 172
+              "url": "https://download.kiwix.org/zim/zimit/100r.co_en_all_2026-11.zim",
+              "size_mb": 177
             },
             {
               "id": "cd3wdproject.org_en_all",
@@ -550,19 +551,19 @@
           "resources": [
             {
               "id": "woodworking.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses menuiserie (anglais)",
               "description": "Menuiserie, assemblages et travail du bois",
-              "url": "https://download.kiwix.org/zim/stack_exchange/woodworking.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 99
+              "url": "https://download.kiwix.org/zim/stack_exchange/woodworking.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 102
             },
             {
               "id": "mechanics.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses mécanique (anglais)",
               "description": "Réparation de voitures et de motos",
-              "url": "https://download.kiwix.org/zim/stack_exchange/mechanics.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 321
+              "url": "https://download.kiwix.org/zim/stack_exchange/mechanics.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 326
             }
           ]
         },
@@ -574,11 +575,11 @@
           "resources": [
             {
               "id": "diy.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses bricolage (anglais)",
               "description": "Réparations domestiques, électricité, plomberie et construction",
-              "url": "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 1900
+              "url": "https://download.kiwix.org/zim/stack_exchange/diy.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 1989
             },
             {
               "id": "ifixit_en_all",
@@ -631,19 +632,19 @@
             },
             {
               "id": "gardening.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses jardinage (anglais)",
               "description": "Potager, entretien des plantes et aménagement",
-              "url": "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 923
+              "url": "https://download.kiwix.org/zim/stack_exchange/gardening.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 890
             },
             {
               "id": "cooking.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses cuisine (anglais)",
               "description": "Techniques culinaires, sécurité alimentaire et recettes",
-              "url": "https://download.kiwix.org/zim/stack_exchange/cooking.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 236
+              "url": "https://download.kiwix.org/zim/stack_exchange/cooking.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 227
             }
           ]
         },
@@ -655,10 +656,10 @@
           "resources": [
             {
               "id": "lrnselfreliance_en_all",
-              "version": "2026-06",
+              "version": "2026-12",
               "title": "Learning Self-Reliance (anglais)",
               "description": "Apiculture, élevage et vie autonome",
-              "url": "https://download.kiwix.org/zim/videos/lrnselfreliance_en_all_2026-06.zim",
+              "url": "https://download.kiwix.org/zim/videos/lrnselfreliance_en_all_2026-12.zim",
               "size_mb": 3790
             },
             {
@@ -768,34 +769,34 @@
           "resources": [
             {
               "id": "arduino.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses Arduino (anglais)",
               "description": "Projets à microcontrôleur Arduino",
-              "url": "https://download.kiwix.org/zim/stack_exchange/arduino.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 247
+              "url": "https://download.kiwix.org/zim/stack_exchange/arduino.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 248
             },
             {
               "id": "raspberrypi.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses Raspberry Pi (anglais)",
               "description": "Projets et dépannage Raspberry Pi",
-              "url": "https://download.kiwix.org/zim/stack_exchange/raspberrypi.stackexchange.com_en_all_2026-02.zim",
+              "url": "https://download.kiwix.org/zim/stack_exchange/raspberrypi.stackexchange.com_en_all_2026-10.zim",
               "size_mb": 285
             },
             {
               "id": "electronics.stackexchange.com_en_all",
-              "version": "2026-02",
+              "version": "2026-10",
               "title": "Questions-réponses électronique (anglais)",
               "description": "Conception de circuits, composants et génie électrique",
-              "url": "https://download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-02.zim",
-              "size_mb": 3800
+              "url": "https://download.kiwix.org/zim/stack_exchange/electronics.stackexchange.com_en_all_2026-10.zim",
+              "size_mb": 4064
             },
             {
               "id": "devdocs_en_bash",
-              "version": "2026-01",
+              "version": "2026-10",
               "title": "Documentation Linux (anglais)",
               "description": "Commandes Linux et administration système",
-              "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-01.zim",
+              "url": "https://download.kiwix.org/zim/devdocs/devdocs_en_bash_2026-10.zim",
               "size_mb": 1
             },
             {

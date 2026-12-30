@@ -882,8 +882,12 @@ function AppCard({
   migrationInstructionsHref,
   migrationInstructionsText,
 }: AppCardProps) {
+  // Remote AI and link tiles have no local container: their status comes from an HTTP probe
+  // ('running' | 'unreachable'), and container actions (start/stop/logs/update) don't apply.
+  const isExternal = !!service.is_link_tile || !!service.is_remote
   const isRunning = service.status === 'running'
-  const isStopped = service.installed && !isRunning
+  const isUnreachable = isExternal && service.installed && service.status === 'unreachable'
+  const isStopped = service.installed && !isRunning && !isExternal
   const catColor = service.category ? CATEGORY_COLORS[service.category] ?? CATEGORY_COLORS.custom : CATEGORY_COLORS.custom
   const isDropdownOpen = openDropdown === service.service_name
   // Port pill: an ui_location may carry an explicit scheme ("https:8480") — show just the port,
@@ -956,6 +960,11 @@ function AppCard({
               <span className="h-2 w-2 rounded-full bg-desert-green" />
               Démarrée
             </span>
+          ) : isUnreachable ? (
+            <span className="flex items-center gap-1 text-xs text-desert-red">
+              <span className="h-2 w-2 rounded-full bg-desert-red" />
+              Injoignable
+            </span>
           ) : isStopped ? (
             <span className="flex items-center gap-1 text-xs text-text-muted">
               <span className="h-2 w-2 rounded-full bg-text-muted" />
@@ -1005,7 +1014,15 @@ function AppCard({
             {uiIsHttps ? '🔒 ' : ''}:{uiPort}
           </span>
         )}
-        {service.available_update_version && !service.is_custom && (
+        {service.is_remote && (
+          <span
+            className="text-xs px-2 py-0.5 rounded-full bg-surface-secondary text-text-muted"
+            title="Fourni par le serveur IA distant défini dans les paramètres de l'IA"
+          >
+            distant
+          </span>
+        )}
+        {service.available_update_version && !service.is_custom && !isExternal && (
           <button
             type="button"
             onClick={onUpdateVersion}
@@ -1048,7 +1065,8 @@ function AppCard({
               </a>
             )}
 
-            {/* Manage dropdown */}
+            {/* Manage dropdown: link tiles are edited from the home page, not here */}
+            {!service.is_link_tile && (
             <div className="relative" ref={isDropdownOpen ? dropdownRef : null}>
               <StyledButton size="sm" variant="outline" onClick={toggleDropdown} icon="IconChevronDown">
                 Gérer
@@ -1071,12 +1089,16 @@ function AppCard({
                   {isStopped && (
                     <DropdownItem icon={<IconPlayerPlay className="h-4 w-4" />} label="Démarrer" onClick={onStart} />
                   )}
-                  {isRunning && (
+                  {isRunning && !isExternal && (
                     <DropdownItem icon={<IconPlayerStop className="h-4 w-4" />} label="Arrêter" onClick={onStop} />
                   )}
-                  <DropdownItem icon={<IconRefresh className="h-4 w-4" />} label="Redémarrer" onClick={onRestart} />
-                  <DropdownItem icon={<IconFileText className="h-4 w-4" />} label="Journaux" onClick={onLogs} />
-                  <DropdownItem icon={<IconChartBar className="h-4 w-4" />} label="Statistiques" onClick={onStats} />
+                  {!isExternal && (
+                    <>
+                      <DropdownItem icon={<IconRefresh className="h-4 w-4" />} label="Redémarrer" onClick={onRestart} />
+                      <DropdownItem icon={<IconFileText className="h-4 w-4" />} label="Journaux" onClick={onLogs} />
+                      <DropdownItem icon={<IconChartBar className="h-4 w-4" />} label="Statistiques" onClick={onStats} />
+                    </>
+                  )}
                   <DropdownItem icon={<IconPencil className="h-4 w-4" />} label="Modifier" onClick={onEdit} />
                   <DropdownItem icon={<IconWorld className="h-4 w-4" />} label="Définir une URL personnalisée" onClick={onSetUrl} />
                   {
@@ -1093,7 +1115,7 @@ function AppCard({
                       </a>
                     ) : (null)
                   }
-                  {!service.is_custom && onToggleAutoUpdate ? (
+                  {!service.is_custom && !isExternal && onToggleAutoUpdate ? (
                     autoUpdateMasterEnabled ? (
                       <DropdownItem
                         icon={
@@ -1112,7 +1134,7 @@ function AppCard({
                       />
                     )
                   ) : null}
-                  {service.available_update_version && !service.is_custom ? (
+                  {service.available_update_version && !service.is_custom && !isExternal ? (
                     <DropdownItem
                       icon={<IconArrowUp className="h-4 w-4 text-desert-green" />}
                       label={`Mettre à jour vers ${service.available_update_version}`}
@@ -1122,7 +1144,9 @@ function AppCard({
                   {service.is_custom ? (
                     <DropdownItem icon={<IconCloudDownload className="h-4 w-4" />} label="Mettre à jour (dernière image)" onClick={onUpdate} />
                   ) : null}
-                  <DropdownItem icon={<IconRefresh className="h-4 w-4 text-desert-orange" />} label="Forcer la réinstallation" onClick={onReinstall} danger />
+                  {!isExternal && (
+                    <DropdownItem icon={<IconRefresh className="h-4 w-4 text-desert-orange" />} label="Forcer la réinstallation" onClick={onReinstall} danger />
+                  )}
                   {service.is_custom ? (
                     <DropdownItem icon={<IconTrash className="h-4 w-4 text-desert-red" />} label="Supprimer" onClick={onDelete} danger />
                   ) : (
@@ -1131,6 +1155,7 @@ function AppCard({
                 </div>
               )}
             </div>
+            )}
           </>
         ) : null}
 
