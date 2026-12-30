@@ -32,6 +32,36 @@ export default function SupportPage() {
             </a>
           </section>
 
+          {/* Merch store */}
+          <section className="mb-12">
+            <h2 className="text-2xl font-semibold mb-3">Les objets NOMAD</h2>
+            <a
+              href="https://shop.projectnomad.us"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block mb-4 rounded-lg overflow-hidden hover:opacity-90 transition-opacity"
+            >
+              <img
+                src="/nomad-shop-banner.webp"
+                alt="Deux écussons Project NOMAD posés sur un rebord en pierre"
+                className="w-full"
+              />
+            </a>
+            <p className="text-text-muted mb-4">
+              La boutique officielle du projet d'origine propose des objets Project NOMAD (en anglais).
+              Chaque commande aide à financer le développement de NOMAD.
+            </p>
+            <a
+              href="https://shop.projectnomad.us"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#a84a12] hover:bg-[#8a3d0f] text-white font-semibold rounded-lg transition-colors"
+            >
+              Voir la boutique NOMAD
+              <IconExternalLink size={18} />
+            </a>
+          </section>
+
           {/* Rogue Support */}
           <section className="mb-12">
             <h2 className="text-2xl font-semibold mb-3">Besoin d'aide pour votre réseau domestique ?</h2>
@@ -91,7 +121,7 @@ export default function SupportPage() {
               <li>Parlez de NOMAD à ceux que ça pourrait intéresser — le bouche-à-oreille reste la meilleure publicité</li>
               <li>
                 <a
-                  href="https://discord.com/invite/crosstalksolutions"
+                  href="https://www.projectnomad.us/discord"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:underline"

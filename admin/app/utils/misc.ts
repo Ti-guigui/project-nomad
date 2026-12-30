@@ -1,7 +1,11 @@
+// The unit is chosen after rounding, so a speed that rounds up to the next
+// unit's floor is shown in that unit (1023.6 B/s -> "1.0 KB/s", not "1024 B/s").
 export function formatSpeed(bytesPerSecond: number): string {
-  if (bytesPerSecond < 1024) return `${bytesPerSecond.toFixed(0)} o/s`
-  if (bytesPerSecond < 1024 * 1024) return `${(bytesPerSecond / 1024).toFixed(1)} Ko/s`
-  return `${(bytesPerSecond / (1024 * 1024)).toFixed(1)} Mo/s`
+  if (bytesPerSecond <= 0) return '0 o/s'
+  if (Math.round(bytesPerSecond) < 1024) return `${Math.round(bytesPerSecond)} o/s`
+  const kb = bytesPerSecond / 1024
+  if (Math.round(kb * 10) / 10 < 1024) return `${kb.toFixed(1)} Ko/s`
+  return `${(kb / 1024).toFixed(1)} Mo/s`
 }
 
 /**

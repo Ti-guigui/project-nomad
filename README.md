@@ -193,7 +193,7 @@ La commande affiche la décision — version actuelle, présence dans le crénea
 ## Communauté et ressources
 
 - **Site officiel :** [www.projectnomad.us](https://www.projectnomad.us) (en anglais)
-- **Discord :** [Rejoindre la communauté](https://discord.com/invite/crosstalksolutions) (en anglais)
+- **Discord :** [Rejoindre la communauté](https://www.projectnomad.us/discord) (en anglais)
 - **Classement des bancs d'essai :** [benchmark.projectnomad.us](https://benchmark.projectnomad.us)
 - **FAQ :** [FAQ.md](FAQ.md)
 - **Modules communautaires :** [admin/docs/community-add-ons.md](admin/docs/community-add-ons.md)
@@ -201,6 +201,8 @@ La commande affiche la décision — version actuelle, présence dans le crénea
 ## Licence
 
 Project NOMAD est distribué sous la [licence Apache 2.0](LICENSE). Cette version française est une œuvre dérivée, distribuée sous la même licence. Les données cartographiques sont © les contributeurs [OpenStreetMap](https://www.openstreetmap.org/copyright) (via [Protomaps](https://protomaps.com)).
+
+La licence couvre le code, pas le nom ni le logo de Project NOMAD. Lisez les [questions sur l'usage commercial dans la FAQ](FAQ.md#puis-je-vendre-du-matériel-avec-project-nomad-préinstallé-ou-lutiliser-dans-un-produit-commercial-) avant d'utiliser NOMAD dans un produit commercial.
 
 ## Scripts utilitaires
 Une fois installé, Project NOMAD fournit quelques scripts pour dépanner ou faire de la maintenance impossible depuis le Centre de commande. Ils se trouvent tous dans le dossier d'installation, `/opt/project-nomad`.

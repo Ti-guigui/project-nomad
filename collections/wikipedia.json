@@ -29,9 +29,9 @@
       "id": "all-mini",
       "name": "Wikipédia complète (compacte)",
       "description": "Les 2,7 millions d'articles en version condensée (introduction de chaque article).",
-      "size_mb": 3418,
-      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_mini_2026-05.zim",
-      "version": "2026-05"
+      "size_mb": 5407,
+      "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_fr_all_mini_2026-11.zim",
+      "version": "2026-11"
     },
     {
       "id": "all-nopic",

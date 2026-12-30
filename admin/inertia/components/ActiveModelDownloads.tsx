@@ -6,16 +6,10 @@ import { IconAlertTriangle, IconLoader2, IconX } from '@tabler/icons-react'
 import api from '~/lib/api'
 import { useModals } from '~/context/ModalContext'
 import { formatBytes } from '~/lib/util'
+import { formatSpeed } from '../../app/utils/misc'
 
 interface ActiveModelDownloadsProps {
     withHeader?: boolean
-}
-
-function formatSpeed(bytesPerSec: number): string {
-    if (bytesPerSec <= 0) return '0 B/s'
-    if (bytesPerSec < 1024) return `${Math.round(bytesPerSec)} o/s`
-    if (bytesPerSec < 1024 * 1024) return `${(bytesPerSec / 1024).toFixed(1)} Ko/s`
-    return `${(bytesPerSec / (1024 * 1024)).toFixed(1)} Mo/s`
 }
 
 const ActiveModelDownloads = ({ withHeader = false }: ActiveModelDownloadsProps) => {

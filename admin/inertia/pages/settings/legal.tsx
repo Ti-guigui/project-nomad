@@ -34,11 +34,20 @@ export default function LegalPage() {
             </p>
           </section>
 
+          {/* Trademark */}
+          <section className="mb-10">
+            <h2 className="text-2xl font-semibold mb-4">Marque</h2>
+            <p className="text-text-primary">
+              Project NOMAD&reg; est une marque déposée de Crosstalk Solutions, LLC. La licence Apache ne donne
+              pas le droit d'utiliser le nom ou le logo de Project NOMAD.
+            </p>
+          </section>
+
           {/* Third-Party Software */}
           <section className="mb-10">
             <h2 className="text-2xl font-semibold mb-4">Logiciels tiers</h2>
             <p className="text-text-primary mb-4">
-              Project NOMAD&trade; intègre les projets libres suivants. Merci à leurs développeurs et à
+              Project NOMAD&reg; intègre les projets libres suivants. Merci à leurs développeurs et à
               leurs communautés :
             </p>
             <ul className="space-y-3 text-text-primary">

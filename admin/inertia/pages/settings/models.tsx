@@ -29,7 +29,7 @@ export default function ModelsPage(props: {
   models: {
     availableModels: NomadOllamaModel[]
     installedModels: NomadInstalledModel[]
-    settings: { chatSuggestionsEnabled: boolean; aiAssistantCustomName: string; remoteOllamaUrl: string; ollamaFlashAttention: boolean; autoThinking: boolean; tasksModel: string; ragEnabled: boolean; contextWindow: string; minRelevance: number; relevanceCheck: boolean; responseStyle: string }
+    settings: { chatSuggestionsEnabled: boolean; aiAssistantCustomName: string; remoteOllamaUrl: string; manageRemoteModels: boolean; ollamaFlashAttention: boolean; autoThinking: boolean; tasksModel: string; ragEnabled: boolean; contextWindow: string; minRelevance: number; relevanceCheck: boolean; responseStyle: string }
     /** Effective window per installed model, as resolved by ContextWindowService. */
     resolvedContextWindows?: Record<string, number>
   }
@@ -59,6 +59,7 @@ export default function ModelsPage(props: {
     props.models.settings.aiAssistantCustomName
   )
   const [remoteOllamaUrl, setRemoteOllamaUrl] = useState(props.models.settings.remoteOllamaUrl)
+  const [manageRemoteModels, setManageRemoteModels] = useState(props.models.settings.manageRemoteModels)
   const [remoteOllamaError, setRemoteOllamaError] = useState<string | null>(null)
   const [remoteOllamaSaving, setRemoteOllamaSaving] = useState(false)
 
@@ -69,6 +70,7 @@ export default function ModelsPage(props: {
       const res = await api.configureRemoteOllama(remoteOllamaUrl || null)
       if (res?.success) {
         addNotification({ message: res.message, type: 'success' })
+        setManageRemoteModels(false) // the server resets it on every URL change
         router.reload()
       }
     } catch (error: any) {
@@ -86,6 +88,7 @@ export default function ModelsPage(props: {
       const res = await api.configureRemoteOllama(null)
       if (res?.success) {
         setRemoteOllamaUrl('')
+        setManageRemoteModels(false)
         addNotification({ message: "Configuration de l'Ollama distant effacée.", type: 'success' })
         router.reload()
       }
@@ -163,6 +166,8 @@ export default function ModelsPage(props: {
           message: `Modèle supprimé : ${modelName}.`,
           type: 'success',
         })
+      } else {
+        addNotification({ message: res.message, type: 'error' })
       }
       closeAllModals()
       router.reload()
@@ -399,7 +404,11 @@ export default function ModelsPage(props: {
               <Select
                 name="contextWindow"
                 label="Fenêtre de contexte"
-                helpText="La quantité de conversation et de contexte de la base de connaissances prise en compte à chaque réponse. Auto l'ajuste pour chaque modèle selon sa limite et votre mémoire disponible. Choisir une valeur fixe un plafond : cela peut réduire la fenêtre pour économiser de la mémoire, sans jamais dépasser ce que le modèle permet."
+                helpText={
+                  props.models.settings.remoteOllamaUrl
+                    ? "La quantité de conversation et de contexte de la base de connaissances prise en compte à chaque réponse. Vous utilisez un serveur IA distant, et NOMAD ne peut pas voir la mémoire de cette machine. Auto utilise une fenêtre modeste de 8K. Choisir une valeur utilise cette fenêtre telle quelle, dans la limite de ce que chaque modèle permet. Prenez-en une que la machine distante peut tenir en mémoire."
+                    : "La quantité de conversation et de contexte de la base de connaissances prise en compte à chaque réponse. Auto l'ajuste pour chaque modèle selon sa limite et votre mémoire disponible. Choisir une valeur fixe un plafond : cela peut réduire la fenêtre pour économiser de la mémoire, sans jamais dépasser ce que le modèle permet."
+                }
                 value={contextWindow}
                 options={contextWindowOptions}
                 onChange={(newVal) => {
@@ -519,6 +528,19 @@ export default function ModelsPage(props: {
                 </StyledButton>
               )}
             </div>
+            {props.models.settings.remoteOllamaUrl && (
+              <div className="mt-4">
+                <Switch
+                  checked={manageRemoteModels}
+                  onChange={(newVal) => {
+                    setManageRemoteModels(newVal)
+                    updateSettingMutation.mutate({ key: 'ai.manageRemoteModels', value: newVal })
+                  }}
+                  label="Gérer les modèles du serveur distant"
+                  description="D'autres programmes peuvent utiliser ce serveur. Tant que ce réglage est désactivé, NOMAD n'y supprime aucun modèle, et changer de modèle de discussion ne décharge pas ceux que les autres programmes utilisent."
+                />
+              </div>
+            )}
           </div>
 
           <ActiveModelDownloads withHeader />

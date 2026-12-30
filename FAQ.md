@@ -86,6 +86,33 @@ En dehors du matériel sur lequel vous l'installez, NOMAD ne coûte rien.
 
 Non. Project NOMAD est un logiciel libre ; des instructions d'installation détaillées et des recommandations matérielles permettent à chacun de monter sa propre machine. Cette approche « faites-le vous-même » demande un peu de temps et de savoir-faire, mais offre plus de liberté pour choisir et configurer le matériel selon vos besoins, votre budget et vos préférences.
 
+## Puis-je vendre du matériel avec Project NOMAD préinstallé, ou l'utiliser dans un produit commercial ?
+
+La licence Apache 2.0 autorise l'usage commercial et la redistribution : elle ne vous en empêche donc pas. Cela dit, les auteurs d'origine voient d'un mauvais œil les produits commerciaux fondés sur Project NOMAD. NOMAD existe pour que chacun puisse monter gratuitement son propre serveur de connaissances hors ligne, et ils préfèrent que personne ne paie plus cher pour ce qu'il peut installer lui-même.
+
+Si vous redistribuez NOMAD, vous devez respecter la licence :
+- joindre une copie de la [licence Apache 2.0](LICENSE) ;
+- conserver les mentions de droits d'auteur et d'attribution existantes ;
+- signaler clairement les fichiers que vous avez modifiés.
+
+## Puis-je utiliser le nom ou le logo de Project NOMAD pour mon produit ?
+
+Non. La licence du logiciel ne couvre ni le nom ni le logo. Project NOMAD™ est une marque de Crosstalk Solutions, LLC, et l'article 6 de la licence Apache 2.0 exclut expressément les droits sur les marques.
+
+Vous ne pouvez pas les utiliser dans le nom, l'image ou la publicité de votre produit, ni laisser croire qu'il est officiel, approuvé par Project NOMAD ou lié à lui. Pour demander une licence sur le nom, écrivez par la [page de contact](https://www.projectnomad.us/contact) (en anglais).
+
+## J'ai fait ma propre copie modifiée de Project NOMAD. Comment doit-elle se présenter ?
+
+Comme votre propre projet, pas comme Project NOMAD. Cela vaut pour le nom, l'image, et la façon dont votre version se présente aux autres services. NOMAD envoie un en-tête User-Agent quand il télécharge des contenus : les versions officielles envoient `ProjectNOMAD/1.0`, toutes les autres (dont cette version française) envoient automatiquement `ProjectNOMAD-Unofficial/1.0`. Ne changez pas votre copie pour envoyer la chaîne officielle : openFDA, Kiwix et Wikimedia s'en servent pour reconnaître le trafic officiel. Vous pouvez en revanche y mettre le nom de votre projet.
+
+## Les contenus et les modèles d'IA sont-ils couverts par la licence de NOMAD ?
+
+Non. NOMAD télécharge des contenus et des modèles d'IA chez des tiers : Wikipédia, Khan Academy, OpenStreetMap et les éditeurs de chaque modèle. Chacun a sa propre licence, et certaines interdisent l'usage commercial. Si vous préchargez des contenus sur un appareil que vous vendez, c'est à vous de vérifier et de respecter chacune d'elles.
+
+## Les partenariats matériels ou commerciaux sont-ils possibles ?
+
+Oui, avec la bonne entreprise, mais les auteurs d'origine sont très sélectifs. Envoyez votre proposition (entreprise, produit, idée) par la [page de contact](https://www.projectnomad.us/contact), en anglais.
+
 ## En combien de temps les problèmes signalés sont-ils corrigés ?
 
 L'équipe du projet d'origine fait au mieux, mais Project NOMAD est un projet libre maintenu par une petite équipe de bénévoles. Les problèmes sont traités selon leur gravité, leur impact et le travail nécessaire. Les problèmes critiques touchant beaucoup d'utilisateurs passent en priorité. Chaque correctif est aussi testé pour éviter d'introduire de nouveaux problèmes, ce qui prend du temps.

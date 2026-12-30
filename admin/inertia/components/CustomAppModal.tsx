@@ -67,6 +67,7 @@ const ICON_OPTIONS = [
   { value: 'IconWorld', label: 'Web' },
   { value: 'IconShieldLock', label: 'Sécurité' },
   { value: 'IconMovie', label: 'Multimédia' },
+  { value: 'IconDeviceGamepad2', label: 'Jeux' },
   { value: 'IconBook', label: 'Livre' },
   { value: 'IconNotes', label: 'Notes' },
   { value: 'IconCpu', label: 'Calcul' },
